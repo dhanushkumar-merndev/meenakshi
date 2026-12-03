@@ -1,0 +1,6 @@
+[build.environment]
+  # These variables hold non-secret configuration (limits, timezone, public
+  # browser identifiers). Their values legitimately appear in source code,
+  # .env.example and compiled bundles, so exclude them from secrets scanning.
+  # Real secrets (e.g. SUPABASE_SERVICE_ROLE_KEY) are intentionally NOT listed.
+  SECRETS_SCAN_OMIT_KEYS = "PATIENT_DOCUMENT_MAX_BYTES,EXPORT_RETENTION_DAYS,MEDICINE_IMPORT_MAX_ROWS,APP_TIMEZONE,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_APP_URL,NEXT_TELEMETRY_DISABLED,DEPLOYMENT_VERSION"
