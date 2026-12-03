@@ -1,0 +1,5 @@
+[build.environment]
+  # These keys hold non-sensitive configuration (public URLs, limits, timezone,
+  # a test display name) whose values legitimately appear in source, SQL
+  # migrations and the browser bundle. Real secrets are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_APP_URL,SUPABASE_PROJECT_ID,APP_TIMEZONE,PATIENT_DOCUMENT_MAX_BYTES,EXPORT_RETENTION_DAYS,E2E_ADMIN_EMAIL,E2E_DOCTOR_NAME"
