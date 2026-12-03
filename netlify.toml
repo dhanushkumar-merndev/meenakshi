@@ -1,0 +1,27 @@
+# Netlify deploys Next.js through the OpenNext Netlify runtime
+# (@netlify/plugin-nextjs), which Netlify installs automatically.
+#
+# Set environment variables in the Netlify UI (Site configuration →
+# Environment variables) or with `netlify env:set`. NEXT_PUBLIC_* values are
+# inlined at build time, so redeploy after changing them.
+
+[build]
+  # The Netlify runtime copies a root .env into the server function. For a
+  # local `netlify deploy --build`, move .env out of the folder first (Git-based
+  # Netlify builds have no .env, so they are unaffected).
+  command = "pnpm build && node scripts/sanitize-standalone.mjs"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Private staff application: keep every response, including static files
+# served straight from Netlify's CDN, out of search engine indexes.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"

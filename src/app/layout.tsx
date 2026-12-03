@@ -21,6 +21,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: "Meenakshi Hospital", template: "%s | Meenakshi Hospital" },
   description: "Secure hospital operations for Meenakshi Hospital",
+  // Private staff application: keep every page out of search results.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
   icons: { icon: "/logo.webp", shortcut: "/logo.webp", apple: "/apple-touch-icon.png" },
   // iOS ignores the web manifest for "Add to Home Screen" and reads these
   // meta tags instead to run the installed app in its own standalone window.

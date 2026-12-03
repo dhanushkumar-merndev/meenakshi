@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const isVercelBuild = process.env.VERCEL === "1";
+// Netlify's Next.js runtime manages its own output pipeline, like Vercel.
+const isNetlifyBuild = process.env.NETLIFY === "true";
+const isManagedPlatform = isVercelBuild || isNetlifyBuild;
 
 // Skew protection needs a deployment id that is unique per *deployment*. A
 // commit SHA is unique per *commit*, so deriving one from VERCEL_GIT_COMMIT_SHA
@@ -14,9 +17,9 @@ const deploymentId = isVercelBuild
   : process.env.DEPLOYMENT_VERSION?.slice(0, 32);
 
 const nextConfig: NextConfig = {
-  // Vercel injects its own Next.js adapter and output pipeline. Standalone
+  // Vercel and Netlify inject their own Next.js adapters. Standalone
   // output is only needed by the self-hosted Docker image.
-  ...(!isVercelBuild ? { output: "standalone" as const } : {}),
+  ...(!isManagedPlatform ? { output: "standalone" as const } : {}),
   poweredByHeader: false,
   allowedDevOrigins: ["127.0.0.1", "192.168.1.8"],
   ...(deploymentId ? { deploymentId } : {}),
@@ -28,6 +31,12 @@ const nextConfig: NextConfig = {
       {
         key: "Permissions-Policy",
         value: "camera=(), microphone=(), geolocation=()",
+      },
+      // Private staff application: no search engine may index any response,
+      // including PDFs, images and API output that carry no <meta> tag.
+      {
+        key: "X-Robots-Tag",
+        value: "noindex, nofollow, noarchive, nosnippet, noimageindex",
       },
     ];
 
