@@ -4717,4 +4717,4 @@ Jun 2026 Data Only 3.8 MB [Download] [Delete]
 For your ~20-user hospital setup, this is simple, sensible, and enough. I wouldn't add complicated scheduled deletion rules now.
 
 fix all rls of supabase okie na
-set admin email pass as admin@meenakshihospital.com pass Meenakshi@2026
+First admin account: email and password come from the FIRST_ADMIN_EMAIL / FIRST_ADMIN_PASSWORD environment variables (never commit the password).
